@@ -73,19 +73,6 @@ export function SiteFooter() {
                 </li>
               ))}
             </ul>
-
-            <a
-              href="https://shakespeare.diy/clone?url=https%3A%2F%2Fgithub.com%2FBitcoinHeats%2FBitcoinHeats.git"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-5 inline-block"
-            >
-              <img
-                src="https://shakespeare.diy/badge.svg"
-                alt="Edit with Shakespeare"
-                className="h-auto"
-              />
-            </a>
           </div>
         </div>
 
