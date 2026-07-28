@@ -1,12 +1,17 @@
+import { Link } from "react-router-dom";
 import { useSeoMeta } from "@unhead/react";
 import { useLocation } from "react-router-dom";
 import { useEffect } from "react";
+import { Flame, ArrowLeft } from "lucide-react";
+
+import { SiteLayout } from "@/components/site/SiteLayout";
+import { Button } from "@/components/ui/button";
 
 const NotFound = () => {
   const location = useLocation();
 
   useSeoMeta({
-    title: "404 - Page Not Found",
+    title: "404 - Page Not Found | BitcoinHeats",
     description: "The page you are looking for could not be found. Return to the home page to continue browsing.",
   });
 
@@ -18,15 +23,30 @@ const NotFound = () => {
   }, [location.pathname]);
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-100 dark:bg-gray-900">
-      <div className="text-center">
-        <h1 className="text-4xl font-bold mb-4 text-gray-900 dark:text-gray-100">404</h1>
-        <p className="text-xl text-gray-600 dark:text-gray-400 mb-4">Oops! Page not found</p>
-        <a href="/" className="text-blue-500 hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300 underline">
-          Return to Home
-        </a>
-      </div>
-    </div>
+    <SiteLayout>
+      <section className="relative overflow-hidden bg-gradient-to-b from-stone-950 via-stone-900 to-stone-950">
+        <div className="pointer-events-none absolute inset-0 bg-radial-glow" />
+        <div className="pointer-events-none absolute inset-0 bg-grid opacity-25" />
+        <div className="container relative flex min-h-[60vh] flex-col items-center justify-center py-20 text-center">
+          <div className="flex size-16 items-center justify-center rounded-2xl bg-primary text-primary-foreground shadow-lg animate-float-slow">
+            <Flame className="size-8" />
+          </div>
+          <h1 className="mt-8 font-display text-7xl font-extrabold tracking-tight text-white sm:text-8xl">
+            404
+          </h1>
+          <p className="mt-4 text-lg text-stone-300">
+            Oops! This page ran out of heat.
+          </p>
+          <Button asChild className="mt-8 group" size="lg">
+            <Link to="/">
+              <ArrowLeft className="size-4 transition-transform group-hover:-translate-x-1" />
+              Return to Home
+            </Link>
+          </Button>
+        </div>
+        <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-b from-transparent to-background" />
+      </section>
+    </SiteLayout>
   );
 };
 
