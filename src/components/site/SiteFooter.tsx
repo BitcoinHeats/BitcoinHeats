@@ -1,8 +1,11 @@
 import { Link } from "react-router-dom";
-import { Flame, MapPin } from "lucide-react";
+import { MapPin } from "lucide-react";
 
 import { NAV_ITEMS, SOCIAL_LINKS } from "@/lib/nav";
 import { Logo } from "./Logo";
+
+const LOGO_URL =
+  "https://blossom.ditto.pub/d49fb348e68c9e933c227bd911f44f90b82069f3a9c0d0ea33f7e1dd71d82ec5.png";
 
 export function SiteFooter() {
   return (
@@ -88,7 +91,14 @@ export function SiteFooter() {
 
         <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-border pt-6 text-sm text-muted-foreground sm:flex-row sm:items-center">
           <p className="inline-flex items-center gap-1.5">
-            <Flame className="size-4 text-primary" />
+            <img
+              src={LOGO_URL}
+              alt=""
+              width={16}
+              height={16}
+              className="size-4 rounded-sm object-contain"
+              aria-hidden="true"
+            />
             &copy; {new Date().getFullYear()} BitcoinHeats. All rights reserved.
           </p>
           <p>
