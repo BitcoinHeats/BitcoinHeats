@@ -5,7 +5,7 @@ import { Menu } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { NAV_ITEMS } from "@/lib/nav";
 import { Button } from "@/components/ui/button";
-import { Sheet, SheetContent, SheetTrigger, SheetClose } from "@/components/ui/sheet";
+import { Sheet, SheetContent, SheetTrigger, SheetClose, SheetTitle } from "@/components/ui/sheet";
 import { Logo } from "./Logo";
 
 export function SiteHeader() {
@@ -80,6 +80,8 @@ export function SiteHeader() {
                     className="rounded-md p-2 text-muted-foreground outline-none transition-colors hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
                   />
                 </div>
+
+                <SheetTitle className="sr-only">Navigation menu</SheetTitle>
 
                 <nav className="mt-6 flex flex-col gap-1 px-2">
                   {NAV_ITEMS.map((item) => (
